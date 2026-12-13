@@ -195,11 +195,13 @@ export default () =>
       'create',
       'seedcord@latest',
       name,
+      // npm keeps options before `--` for itself, so the scaffolder would never receive them.
+      ...(packageManager === 'npm' ? ['--'] : []),
       '--transport',
       httpOrGateway.toLowerCase(),
       ...(Array.isArray(runnerOrIntents)
         ? ['--capabilities', runnerOrIntents.map(({ value }) => value).join(',')]
-        : ['--runtime', runnerOrIntents]),
+        : ['--runtime', runnerOrIntents.toLowerCase()]),
       ...(token ? ['--token', token] : ['--no-token']),
       `--testing-guilds=${testingServerIds.join(',')}`,
       '--color',
