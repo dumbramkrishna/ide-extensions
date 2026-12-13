@@ -199,7 +199,7 @@ export default () =>
       httpOrGateway.toLowerCase(),
       ...(Array.isArray(runnerOrIntents)
         ? ['--capabilities', runnerOrIntents.map(({ value }) => value).join(',')]
-        : [runnerOrIntents.toLowerCase()]),
+        : ['--runtime', runnerOrIntents]),
       ...(token ? ['--token', token] : ['--no-token']),
       `--testing-guilds=${testingServerIds.join(',')}`,
       '--color',

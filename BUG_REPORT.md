@@ -14,7 +14,7 @@ The baseline checks all pass: `tsc --noEmit` (root and VS Code), `vp lint --type
 
 | # | Severity | Area | Bug | Status |
 |---|----------|------|-----|--------|
-| 1 | High | Create Project | HTTP bots: runtime passed as a bare argument, so the CLI exits with an error | From the CLI's source + reproduced command line |
+| 1 | High | Create Project | HTTP bots: runtime passed as a bare argument, so the CLI exits with an error | **Fixed** (now sends `--runtime`) |
 | 2 | High | Create Project | npm: no `--` separator, so every option is swallowed by npm | From the CLI's README + reproduced command line |
 | 3 | High | Startup | `activate()` doesn't finish until the user answers a popup | Reproduced |
 | 4 | Medium | Startup | The `package.json` file watcher is never disposed | Reproduced |
@@ -32,7 +32,7 @@ The baseline checks all pass: `tsc --noEmit` (root and VS Code), `vp lint --type
 
 ---
 
-## 1. Creating an HTTP bot always fails
+## 1. Creating an HTTP bot always fails (fixed)
 
 **File:** `extensions/vscode/src/commands/create.ts:200-202`
 
